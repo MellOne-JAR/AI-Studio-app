@@ -1,0 +1,6 @@
+{
+  "name": "합격 점수 계산기 (A형)",
+  "description": "기본 점수, 가산점, 합격 기준 점수를 입력하여 총점과 합격·보충 시험·불합격 여부 및 부족 점수를 계산하는 도구입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

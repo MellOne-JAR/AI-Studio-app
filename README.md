@@ -1,11 +1,52 @@
-<div align="center">
+# 합격 점수 계산기 (A형)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+- **제작자**: 안지승
 
-  <h1>Built with AI Studio</h2>
+기본 점수, 가산점, 합격 기준 점수를 입력받아 총점을 계산하고 합격 여부를 판정하는 웹 애플리케이션입니다.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 폴더 구조
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```text
+.
+├── README.md                 # 프로젝트 안내 문서
+├── index.html                # HTML 진입점
+├── package.json              # 프로젝트 의존성 및 스크립트
+├── docs/
+│   └── 요구사항.md           # 앱 제작 요구사항 명세
+└── src/
+    ├── App.tsx               # 메인 계산기 화면 및 상태 관리
+    ├── main.tsx              # React 진입점
+    ├── index.css             # 디자인 토큰 및 전역 스타일
+    ├── types.ts              # TypeScript 타입 정의
+    ├── components/
+    │   └── ScoreMeter.tsx    # 점수 구간 및 합격 기준선 SVG 막대
+    └── utils/
+        └── calculator.ts     # 입력 검증 및 총점·판정 계산 유틸리티
+```
 
-</div>
+## 주요 기능 및 규칙
+
+1. **화면 구성**
+   - 입력 항목 3개: `기본 점수`, `가산점`, `합격 기준 점수`
+   - `계산하기` 버튼 클릭 시 총점과 판정 결과를 함께 표시 (`초기화`, 예시 점수 빠른 적용, 최근 계산 기록 최대 5건 저장 지원)
+   - 상단 제목 줄에 앱 제목(`합격 점수 계산기 (A형)`)과 오른쪽 끝 제작자(`제작자: 안지승`) 표시
+
+2. **계산 및 판정 규칙**
+   - `총점 = 기본 점수 + 가산점`
+   - `총점 ≥ 합격 기준 점수` → **합격**
+   - `합격 기준 점수 - 10 ≤ 총점 < 합격 기준 점수` → **보충 시험**
+   - `총점 < 합격 기준 점수 - 10` → **불합격**
+
+3. **부족분 안내**
+   - 합격이 아닌 경우(`보충 시험` 또는 `불합격`), `합격까지 ○점 부족` (`합격 기준 점수 - 총점`)을 함께 출력
+   - 합격인 경우 부족분 안내를 표시하지 않음
+
+4. **입력 검증**
+   - 입력칸이 비어 있거나 음수 값이 입력된 경우 `값을 확인해 주세요` 메시지 출력
+
+## 실행 방법
+
+```bash
+npm install
+npm run dev
+```
